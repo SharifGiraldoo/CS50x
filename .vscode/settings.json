@@ -33,6 +33,7 @@
         "C:/Users/shari/Documents/GitHub/CS50x/include"
     ],
     "C_Cpp_Runner.compilerArgs": [
+        "-IC:/Users/shari/Documents/GitHub/CS50x/include"
     ],
     "C_Cpp_Runner.linkerArgs": [
         "C:/Users/shari/Documents/GitHub/CS50x/lib/cs50.c"
