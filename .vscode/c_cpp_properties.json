@@ -12,6 +12,15 @@
       "compilerArgs": [
         ""
       ]
+    },
+    {
+      "name": "Win32",
+      "compilerPath": "gcc",
+      "cStandard": "c11",
+      "includePath": [
+        "${workspaceFolder}/include",
+        "${workspaceFolder}/**"
+      ]
     }
   ],
   "version": 4
