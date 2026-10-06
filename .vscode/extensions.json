@@ -1,5 +1,8 @@
 {
     "recommendations": [
         "ms-vscode.cpptools"
+    ],
+    "unwantedRecommendations": [
+        "franneck94.vscode-c-cpp-runner"
     ]
 }
