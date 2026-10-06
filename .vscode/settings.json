@@ -4,5 +4,14 @@
     "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
     "C_Cpp.default.includePath": [
         "${workspaceFolder}/include"
-    ]
+    ],
+
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "terminal.integrated.env.windows": {
+        "CS50X_ROOT": "${workspaceFolder}",
+        "CS50X_INCLUDE": "${workspaceFolder}/include",
+        "CS50X_LIBRARY": "${workspaceFolder}/lib/cs50.c",
+        "CPPFLAGS": "-I${workspaceFolder}/include",
+        "LDLIBS": "${workspaceFolder}/lib/cs50.c"
+    }
 }
