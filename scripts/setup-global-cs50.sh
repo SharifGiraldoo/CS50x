@@ -47,7 +47,12 @@ export C_INCLUDE_PATH="$ROOT/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
 
 echo
 echo "CS50x global compiler configuration installed."
-echo "The current shell is already configured."
+if [[ "${BASH_SOURCE[0]}" != "${0}" ]]; then
+    echo "The current shell is already configured."
+else
+    echo "This script was executed in a child shell."
+    echo "Run: source scripts/setup-global-cs50.sh"
+fi
 echo "Future Git Bash sessions will load it from ~/.bashrc."
 echo
 echo "Test from ANY CS50x subdirectory with:"
