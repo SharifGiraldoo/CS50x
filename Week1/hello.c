@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <cs50.h>
 
-int main(void){
-
-    printf("Hello, world!");
+int main(void)
+{
+    string name = get_string("Name: ");
+    printf("Hello, %s!\n", name);
 
     return 0;
 }
