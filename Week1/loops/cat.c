@@ -3,12 +3,14 @@
 
 int main(void){
 
-    int i = 1;
+    int n = get_int("What's n?: ");
 
-    while(i < 4){
+    for(int i = 0; i < n; i ++){
         printf("meow\n");
-
-        return 0;
     }
+
+
+    return 0;
+
 }
 
