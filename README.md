@@ -16,129 +16,113 @@ Cualquier archivo C puede utilizar:
 #include <cs50.h>
 ```
 
-## Configuración global
+## Configuración de VS Code
 
-La compilación de los ejercicios C utiliza una única configuración central:
+El proyecto está preparado para Windows + MSYS2 MinGW64 + VS Code.
 
-```
-config/cs50.mk
-```
+La extensión oficial de Microsoft C/C++ obtiene las rutas de los headers estándar a partir del compilador configurado y utiliza `include/cs50.h` como header del proyecto.
 
-No se necesita un Makefile dentro de cada semana, ejercicio o subcarpeta.
+Los archivos relevantes son:
 
-La configuración está diseñada para que el siguiente comando funcione desde cualquier profundidad dentro del repositorio:
+- `.vscode/c_cpp_properties.json`: IntelliSense.
+- `.vscode/settings.json`: compilador y variables del terminal.
+- `.vscode/tasks.json`: compilación del archivo C actual junto con `lib/cs50.c`.
+- `.vscode/launch.json`: depuración con GDB.
+- `.vscode/extensions.json`: recomienda la extensión oficial C/C++.
 
-```bash
-make name
-```
+## Compilar desde cualquier carpeta
 
-Por ejemplo:
+No necesitas copiar un Makefile a cada directorio.
 
-```
-CS50x/
-└── Week1/
-    └── conditionals/
-        └── compare.c
-```
-
-Desde `conditionals/`:
+Una vez cargadas las variables de entorno, GNU Make puede utilizar sus reglas C internas:
 
 ```bash
 make compare
 ```
 
-Make utiliza automáticamente:
+desde:
 
 ```
-include/cs50.h
+Week1/
+Week1/conditionals/
+Week2/
+Week2/arrays/
+cualquier otra subcarpeta/
+```
+
+Las variables `CPPFLAGS` y `LDLIBS` apuntan respectivamente a:
+
+```
+include/
 lib/cs50.c
 ```
 
-independientemente de cuántos niveles tenga la carpeta.
+## Configuración de Git Bash
 
-### Instalación en Git Bash
-
-La configuración del repositorio debe instalarse una sola vez en el entorno de Git Bash:
+Para una terminal de Git Bash externa a VS Code, ejecuta una sola vez desde la raíz:
 
 ```bash
-bash scripts/setup-global-cs50.sh
-source ~/.bashrc
+source scripts/setup-global-cs50.sh
 ```
 
-El script configura una función `make` que, cuando el directorio actual está dentro de este repositorio, utiliza siempre:
+Después, una nueva sesión de Git Bash cargará la configuración mediante `~/.bashrc`.
 
-```
-config/cs50.mk
-```
+Dentro de VS Code, el terminal integrado recibe automáticamente estas variables desde `.vscode/settings.json`.
 
-Esto evita que un Makefile generado accidentalmente dentro de una subcarpeta vuelva a utilizar rutas relativas incorrectas como:
+## Diagnóstico completo
 
-```
--I../include
-../lib/cs50.c
-```
-
-### Crear carpetas nuevas
-
-Ya no necesitas ningún script especial.
-
-Puedes hacer:
+Si GCC o los headers no funcionan, ejecuta:
 
 ```bash
-mkdir Week2
-cd Week2
-code name.c
-make name
+bash scripts/check-toolchain.sh
 ```
 
-También funciona con cualquier profundidad:
+El script comprueba:
+
+1. que GCC exista;
+2. cuáles son sus directorios de búsqueda de headers;
+3. que `stdio.h` sea encontrado por GCC;
+4. que `cs50.h` sea encontrado;
+5. que `lib/cs50.c` pueda enlazarse.
+
+Si esta prueba falla, el problema está en la instalación de GCC/MSYS2 y no en el código del repositorio.
+
+## Compilar desde VS Code
+
+Con cualquier archivo `.c` abierto:
+
+```
+Ctrl + Shift + B
+```
+
+elige:
+
+```
+CS50x: Build current C file
+```
+
+La tarea ejecuta conceptualmente:
 
 ```bash
-mkdir -p Week2/conditionals
-cd Week2/conditionals
-code compare.c
-make compare
+gcc -std=c11 -Wall -Wextra -Wpedantic     -I<CS50x>/include     archivo.c     <CS50x>/lib/cs50.c     -o archivo.exe
 ```
 
-### Ejemplo
+## Depurar
 
-```c
-#include <stdio.h>
-#include <cs50.h>
+Presiona:
 
-int main(void)
-{
-    string name = get_string("Name: ");
-    printf("Hello, %s!\n", name);
-
-    return 0;
-}
+```
+F5
 ```
 
-Compilación:
-
-```bash
-make name
-```
-
-El comando utiliza conceptualmente:
-
-```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic \
-    -I<CS50x>/include \
-    name.c <CS50x>/lib/cs50.c \
-    -o name
-```
-
-### VS Code
-
-La configuración de `.vscode` mantiene IntelliSense, compilación y depuración con GCC/MinGW y GDB.
+VS Code compila primero el archivo actual y después inicia GDB.
 
 ## Requisitos
 
-- GCC/MinGW
+- Windows
+- MSYS2 MinGW64
+- GCC
 - GNU Make
-- Git Bash
 - GDB
 - Visual Studio Code
-- Extensión C/C++ de Microsoft
+- Microsoft C/C++ extension
