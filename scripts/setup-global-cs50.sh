@@ -4,39 +4,51 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONFIG="$ROOT/config/cs50.mk"
 BASHRC="${HOME}/.bashrc"
-MARKER="# CS50x global GNU Make configuration"
+BEGIN="# >>> CS50x global Make configuration >>>"
+END="# <<< CS50x global Make configuration <<<"
 
 if [ ! -f "$CONFIG" ]; then
-    echo "Error: CS50 configuration not found: $CONFIG"
+    echo "Error: CS50 configuration not found: $CONFIG" >&2
     exit 1
 fi
 
 touch "$BASHRC"
 
-if ! grep -Fq "$MARKER" "$BASHRC"; then
-    cat >> "$BASHRC" <<EOF
+# Remove the current version of the CS50x shell configuration if present.
+tmp="$(mktemp)"
+awk -v begin="$BEGIN" -v end="$END" '
+    $0 == begin { skip=1; next }
+    $0 == end { skip=0; next }
+    !skip { print }
+' "$BASHRC" > "$tmp"
+mv "$tmp" "$BASHRC"
 
-$MARKER
+cat >> "$BASHRC" <<EOF
+
+$BEGIN
 export CS50X_ROOT="$ROOT"
 export CS50X_MAKEFILE="$CONFIG"
-export C_INCLUDE_PATH="$ROOT/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
-case " ${MAKEFILES:-} " in
-    *" $CS50X_MAKEFILE "*) ;;
-    *) export MAKEFILES="$CS50X_MAKEFILE${MAKEFILES:+ $MAKEFILES}" ;;
-esac
+export C_INCLUDE_PATH="$ROOT/include"
+
+# Inside CS50x, always use the repository-wide Make configuration.
+# This prevents generated/local Makefiles from breaking CS50 paths.
+cs50x_make() {
+    command make -f "$CS50X_MAKEFILE" "$@"
+}
+
+make() {
+    case "$PWD/" in
+        "$CS50X_ROOT/"*) cs50x_make "$@" ;;
+        *) command make "$@" ;;
+    esac
+}
+$END
 EOF
-fi
 
 export CS50X_ROOT="$ROOT"
 export CS50X_MAKEFILE="$CONFIG"
-export C_INCLUDE_PATH="$ROOT/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+export C_INCLUDE_PATH="$ROOT/include"
 
-case " ${MAKEFILES:-} " in
-    *" $CONFIG "*) ;;
-    *) export MAKEFILES="$CONFIG${MAKEFILES:+ $MAKEFILES}" ;;
-esac
-
-echo "CS50x global GNU Make configuration installed."
-echo "MAKEFILES=$MAKEFILES"
-echo
-echo "Run 'source ~/.bashrc' in your current shell if needed."
+echo "CS50x global Make configuration installed."
+echo "Run: source ~/.bashrc"
+echo "Then, from any CS50x subdirectory, use: make program"
