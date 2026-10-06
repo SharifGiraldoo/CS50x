@@ -30,6 +30,7 @@
         "-Wnull-dereference"
     ],
     "C_Cpp_Runner.includePaths": [
+        "${workspaceFolder}/include",
         "C:/Users/shari/Documents/GitHub/CS50x/include"
     ],
     "C_Cpp_Runner.compilerArgs": [
