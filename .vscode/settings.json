@@ -1,21 +1,60 @@
 {
     "C_Cpp.intelliSenseEngine": "default",
+
     "C_Cpp.default.compilerPath": "C:/msys64/mingw64/bin/gcc.exe",
     "C_Cpp.default.cStandard": "c17",
     "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
     "C_Cpp.default.includePath": [
         "${workspaceFolder}/**",
-        "${workspaceFolder}/include",
+        "C:/Users/shari/Documents/GitHub/CS50x/include",
         "C:/msys64/mingw64/include",
         "C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include",
         "C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include-fixed"
     ],
+
+    "C_Cpp_Runner.cCompilerPath": "C:/msys64/mingw64/bin/gcc.exe",
+    "C_Cpp_Runner.cppCompilerPath": "C:/msys64/mingw64/bin/g++.exe",
+    "C_Cpp_Runner.debuggerPath": "C:/msys64/mingw64/bin/gdb.exe",
+    "C_Cpp_Runner.cStandard": "c17",
+    "C_Cpp_Runner.cppStandard": "c++17",
+    "C_Cpp_Runner.enableWarnings": true,
+    "C_Cpp_Runner.warnings": [
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wshadow",
+        "-Wformat=2",
+        "-Wcast-align",
+        "-Wconversion",
+        "-Wsign-conversion",
+        "-Wnull-dereference"
+    ],
+    "C_Cpp_Runner.includePaths": [
+        "C:/Users/shari/Documents/GitHub/CS50x/include"
+    ],
+    "C_Cpp_Runner.compilerArgs": [
+    ],
+    "C_Cpp_Runner.linkerArgs": [
+        "C:/Users/shari/Documents/GitHub/CS50x/lib/cs50.c"
+    ],
+    "C_Cpp_Runner.useMsvc": false,
+    "C_Cpp_Runner.warningsAsError": false,
+
+    "C_Cpp_Runner.excludeSearch": [
+        "**/build",
+        "**/build/**",
+        "**/.git",
+        "**/.git/**",
+        "**/.vscode",
+        "**/.vscode/**"
+    ],
+
     "terminal.integrated.defaultProfile.windows": "Git Bash",
     "terminal.integrated.env.windows": {
         "CS50X_ROOT": "${workspaceFolder}",
-        "CS50X_INCLUDE": "${workspaceFolder}/include",
-        "CS50X_LIBRARY": "${workspaceFolder}/lib/cs50.c",
-        "CPPFLAGS": "-I${workspaceFolder}/include",
-        "LDLIBS": "${workspaceFolder}/lib/cs50.c"
+        "CS50X_INCLUDE": "C:/Users/shari/Documents/GitHub/CS50x/include",
+        "CS50X_LIBRARY": "C:/Users/shari/Documents/GitHub/CS50x/lib/cs50.c",
+        "CPPFLAGS": "-IC:/Users/shari/Documents/GitHub/CS50x/include",
+        "LDLIBS": "C:/Users/shari/Documents/GitHub/CS50x/lib/cs50.c"
     }
 }
