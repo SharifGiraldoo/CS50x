@@ -29,6 +29,7 @@ fi
 
 export CS50X_ROOT="$ROOT"
 export CS50X_MAKEFILE="$CONFIG"
+export C_INCLUDE_PATH="$ROOT/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
 
 case " ${MAKEFILES:-} " in
     *" $CONFIG "*) ;;
