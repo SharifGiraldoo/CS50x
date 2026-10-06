@@ -2,19 +2,22 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CONFIG="$ROOT/config/cs50.mk"
 BASHRC="${HOME}/.bashrc"
-BEGIN="# >>> CS50x global Make configuration >>>"
-END="# <<< CS50x global Make configuration <<<"
+BEGIN="# >>> CS50x global compiler configuration >>>"
+END="# <<< CS50x global compiler configuration <<<"
 
-if [ ! -f "$CONFIG" ]; then
-    echo "Error: CS50 configuration not found: $CONFIG" >&2
+if [ ! -f "$ROOT/include/cs50.h" ]; then
+    echo "Error: $ROOT/include/cs50.h was not found." >&2
+    exit 1
+fi
+
+if [ ! -f "$ROOT/lib/cs50.c" ]; then
+    echo "Error: $ROOT/lib/cs50.c was not found." >&2
     exit 1
 fi
 
 touch "$BASHRC"
 
-# Remove the current version of the CS50x shell configuration if present.
 tmp="$(mktemp)"
 awk -v begin="$BEGIN" -v end="$END" '
     $0 == begin { skip=1; next }
@@ -27,28 +30,26 @@ cat >> "$BASHRC" <<EOF
 
 $BEGIN
 export CS50X_ROOT="$ROOT"
-export CS50X_MAKEFILE="$CONFIG"
-export C_INCLUDE_PATH="$ROOT/include"
-
-# Inside CS50x, always use the repository-wide Make configuration.
-# This prevents generated/local Makefiles from breaking CS50 paths.
-cs50x_make() {
-    command make -f "$CS50X_MAKEFILE" "$@"
-}
-
-make() {
-    case "$PWD/" in
-        "$CS50X_ROOT/"*) cs50x_make "$@" ;;
-        *) command make "$@" ;;
-    esac
-}
+export CS50X_INCLUDE="$ROOT/include"
+export CS50X_LIBRARY="$ROOT/lib/cs50.c"
+export CPPFLAGS="-I$ROOT/include ${CPPFLAGS:-}"
+export LDLIBS="$ROOT/lib/cs50.c ${LDLIBS:-}"
+export C_INCLUDE_PATH="$ROOT/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
 $END
 EOF
 
 export CS50X_ROOT="$ROOT"
-export CS50X_MAKEFILE="$CONFIG"
-export C_INCLUDE_PATH="$ROOT/include"
+export CS50X_INCLUDE="$ROOT/include"
+export CS50X_LIBRARY="$ROOT/lib/cs50.c"
+export CPPFLAGS="-I$ROOT/include ${CPPFLAGS:-}"
+export LDLIBS="$ROOT/lib/cs50.c ${LDLIBS:-}"
+export C_INCLUDE_PATH="$ROOT/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
 
-echo "CS50x global Make configuration installed."
-echo "Run: source ~/.bashrc"
-echo "Then, from any CS50x subdirectory, use: make program"
+echo
+echo "CS50x global compiler configuration installed."
+echo "The current shell is already configured."
+echo "Future Git Bash sessions will load it from ~/.bashrc."
+echo
+echo "Test from ANY CS50x subdirectory with:"
+echo "    make compare"
+echo
