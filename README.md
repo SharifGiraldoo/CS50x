@@ -2,62 +2,73 @@
 
 Repositorio de mi trabajo del curso CS50x.
 
-## Configuración de la biblioteca CS50
+## Biblioteca CS50
 
-La biblioteca CS50 está integrada localmente en el repositorio:
+La biblioteca CS50 está integrada localmente:
 
-- `include/cs50.h`: declaraciones y tipos de la biblioteca.
-- `lib/cs50.c`: implementación de la biblioteca.
-- `.vscode/c_cpp_properties.json`: configura IntelliSense.
-- `.vscode/tasks.json`: compila cualquier archivo C abierto junto con la biblioteca CS50.
-- `.vscode/launch.json`: permite depurar el archivo C actual con GDB.
+- `include/cs50.h`: header de CS50.
+- `lib/cs50.c`: implementación de CS50.
 
-### Uso en cualquier archivo C
-
-Cualquier archivo `.c` puede utilizar:
+Cualquier programa C puede utilizar:
 
 ```c
 #include <stdio.h>
 #include <cs50.h>
+```
+
+## Crear nuevas carpetas
+
+Para que una nueva carpeta permita ejecutar directamente:
+
+```bash
+make name
+```
+
+desde dentro de ella, créala usando:
+
+```bash
+./scripts/new-folder.sh Week2
 ```
 
 Por ejemplo:
 
-```c
-#include <stdio.h>
-#include <cs50.h>
-
-int main(void)
-{
-    int n = get_int("Number: ");
-    printf("You entered %i\n", n);
-}
+```bash
+./scripts/new-folder.sh Week2
+cd Week2
+code name.c
+make name
+./name.exe
 ```
 
-### Compilar
+El script copia automáticamente el Makefile configurado para utilizar:
 
-Con el archivo `.c` abierto en VS Code:
+```
+../include/cs50.h
+../lib/cs50.c
+```
 
-1. Presiona `Ctrl + Shift + B`.
-2. Selecciona `CS50: Build current C file`.
+## Compilación desde la raíz
 
-La tarea ejecuta conceptualmente:
+También puedes compilar sin entrar en la carpeta:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic \
-    -I ./include \
-    archivo.c ./lib/cs50.c \
-    -o archivo.exe
+make DIR=Week1 TARGET=name
 ```
 
-### Depurar
+Esto es equivalente a compilar:
 
-Presiona `F5`. VS Code compilará primero el archivo mediante la tarea de CS50 y después iniciará GDB.
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude Week1/name.c lib/cs50.c -o Week1/name
+```
 
-Requisitos:
+## VS Code
 
-- GCC/MinGW.
-- GDB.
-- Extensión C/C++ de Microsoft para VS Code.
+La configuración de `.vscode` proporciona IntelliSense, compilación y depuración con GCC/MinGW y GDB.
 
-La biblioteca procede del proyecto oficial de CS50: https://github.com/cs50/libcs50
+## Requisitos
+
+- GCC/MinGW
+- GNU Make
+- GDB
+- Visual Studio Code
+- Extensión C/C++ de Microsoft
