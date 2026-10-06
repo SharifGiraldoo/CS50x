@@ -7,7 +7,7 @@ CS50X_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 CS50X_INCLUDE := $(CS50X_ROOT)/include
 CS50X_SOURCE := $(CS50X_ROOT)/lib/cs50.c
 
-CC ?= gcc
+CC := gcc
 CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic
 CPPFLAGS += -I$(CS50X_INCLUDE)
 
