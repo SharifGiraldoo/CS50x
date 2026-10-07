@@ -1,0 +1,13 @@
+CompileFlags:
+  Compiler: C:/msys64/mingw64/bin/gcc.exe
+  Add:
+    - -std=c11
+    - -IC:/Users/shari/Documents/GitHub/CS50x/include
+    - --target=x86_64-w64-mingw32
+    - -isystem
+    - C:/msys64/mingw64/include
+    - -isystem
+    - C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include
+    - -isystem
+    - C:/msys64/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include-fixed
+  BuiltinHeaders: QueryDriver
